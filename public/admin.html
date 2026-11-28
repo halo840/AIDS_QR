@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工作人员端 · 防艾抢答</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="dot"></span>
+    <div>
+      <h1>防艾知识抢答 · 工作人员端</h1>
+      <p>单二维码 · 后端随机凑桌 · 组内排名</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="pill" id="onlinePill">在线 0</span>
+    <span class="pill" id="poolPill">候场 0</span>
+    <span class="pill" id="roomPill">进行 0 桌</span>
+  </div>
+</header>
+
+<section class="panel" id="loginPanel">
+  <h2>请先输入管理口令</h2>
+  <p class="muted">默认口令见 <code>config.json</code> 里的 adminCode</p>
+  <div class="row">
+    <input id="codeInput" type="password" inputmode="numeric" placeholder="4 位口令" maxlength="8">
+    <button class="btn" id="loginBtn">进入</button>
+  </div>
+</section>
+
+<main id="mainPanel" hidden>
+
+  <div class="cols">
+    <section class="panel qr-panel">
+      <h2>现场二维码</h2>
+      <p class="muted">学生扫这一个码即可加入，满员自动开局，不满员由你手动开</p>
+      <div class="qr-wrap"><canvas id="qrCanvas"></canvas></div>
+      <div class="row">
+        <select id="ipSelect"></select>
+        <button class="btn ghost" id="printBtn">打印</button>
+      </div>
+      <input id="urlInput" class="url" spellcheck="false" placeholder="二维码地址">
+      <p class="muted small" id="qrHint"></p>
+      <p class="muted small">二维码地址可以手动改：云端部署时这里会自动填成公网域名。<br>如果手机连不上：确认手机和本机在同一 Wi-Fi；确认 Windows 防火墙已放行；关掉本机的 VPN。</p>
+    </section>
+
+    <section class="panel">
+      <h2>运行状态</h2>
+      <dl class="stats">
+        <div><dt>题库</dt><dd id="bankCount">-</dd></div>
+        <div><dt>每轮题数</dt><dd id="cfgQ">-</dd></div>
+        <div><dt>单题限时</dt><dd id="cfgT">-</dd></div>
+        <div><dt>并发上限</dt><dd id="cfgR">-</dd></div>
+      </dl>
+      <p class="warn" id="bankWarn" hidden></p>
+      <ul class="problems" id="bankProblems"></ul>
+
+      <div class="rule-note">满员自动开局；不满员时点「手动开局」，会按排队顺序取人</div>
+      <div class="row">
+        <label class="inline-label" for="roomSizeSel">每桌人数</label>
+        <select id="roomSizeSel" class="mini-select">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+        </select>
+        <button class="btn ghost" id="roomSizeBtn">应用</button>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="reloadBtn">重载题库</button>
+        <button class="btn primary" id="startBtn">手动开局</button>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="exportBtn">导出成绩</button>
+        <button class="btn danger" id="resetBtn">清空全部</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>桌面监控</h2>
+    <div class="rooms" id="rooms"></div>
+    <p class="muted empty" id="roomsEmpty">暂无进行中的桌</p>
+  </section>
+
+  <div class="cols">
+    <section class="panel">
+      <h2>候场队列</h2>
+      <ul class="queue" id="queue"></ul>
+      <p class="muted empty" id="queueEmpty">还没有人扫码</p>
+    </section>
+
+    <section class="panel">
+      <h2>最近结算</h2>
+      <div id="records"></div>
+      <p class="muted empty" id="recordsEmpty">暂无成绩</p>
+    </section>
+  </div>
+
+</main>
+
+<script src="/qr.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "port": 8080,
+  "questionsPerRound": 5,
+  "perQuestionMs": 15000,
+  "answerGraceMs": 1500,
+  "revealMs": 5000,
+  "countdownMs": 3000,
+  "maxRooms": 4,
+  "roomSize": 3,
+  "resultHoldMs": 25000,
+  "adminCode": "2026"
+}

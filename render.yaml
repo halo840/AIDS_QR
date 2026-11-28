@@ -1,0 +1,15 @@
+# Render 免费部署蓝图：把本目录推到 GitHub 后，在 Render 里 Blueprint 一键建服务
+# 免费实例：15 分钟无访问会休眠，冷启动约 1 分钟（活动现场一直有人访问就不会休眠）
+services:
+  - type: web
+    name: fangai-quiz
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: ADMIN_CODE
+        sync: false

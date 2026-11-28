@@ -1,0 +1,7 @@
+node_modules/
+cloudflared.exe
+tunnel.log
+data/records.csv
+data/public-url.txt
+预览/
+*.log

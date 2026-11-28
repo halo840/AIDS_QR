@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#e23e57">
+<title>青春无艾 · 防艾知识抢答</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- 加入 -->
+  <section id="screen-join" class="screen active">
+    <div class="hero">
+      <svg class="ribbon" viewBox="0 0 120 150" aria-hidden="true">
+        <path d="M60 4c-9 0-16 7-16 16 0 14 10 24 16 34 6-10 16-20 16-34 0-9-7-16-16-16z" fill="#e23e57" opacity=".9"/>
+        <path d="M32 96c-8 12-12 26-12 34 0 8 6 14 14 14 10 0 20-12 26-28-10-6-20-13-28-20z" fill="#c22c46" opacity=".75"/>
+        <path d="M88 96c8 12 12 26 12 34 0 8-6 14-14 14-10 0-20-12-26-28 10-6 20-13 28-20z" fill="#c22c46" opacity=".55"/>
+      </svg>
+      <p class="kicker">2026 世界艾滋病日 · 校园宣传</p>
+      <h1>青春无艾<br>防艾知识抢答</h1>
+      <p class="lead">3 人一桌 · 5 道题 · 每题 15 秒<br>比谁答得又快又准</p>
+    </div>
+
+    <div class="card">
+      <label class="field">
+        <span>给自己起个昵称</span>
+        <input id="nameInput" type="text" maxlength="12" placeholder="例如：小艾" autocomplete="off">
+      </label>
+      <button id="joinBtn" class="btn btn-primary">开始排队</button>
+      <p class="hint" id="joinHint">扫码即可参与，不用下载，不用注册</p>
+    </div>
+
+    <p class="foot">主办：学生工作部（处）　承办：信息与通信学院</p>
+  </section>
+
+  <!-- 候场 -->
+  <section id="screen-wait" class="screen">
+    <div class="wait-wrap">
+      <div class="ripple"><span></span><span></span><span></span></div>
+      <h2>正在为你匹配同桌</h2>
+      <p class="wait-main" id="waitMain">第 1 位</p>
+      <p class="wait-sub" id="waitSub">每桌 3 人，满员自动开局</p>
+      <div class="wait-meta">
+        <div><b id="waitTime">0</b><span>已等候(秒)</span></div>
+        <div><b id="waitPlayers">1</b><span>候场人数</span></div>
+        <div><b id="waitRooms">0</b><span>进行中桌数</span></div>
+      </div>
+      <p class="tip" id="waitTip" hidden></p>
+    </div>
+  </section>
+
+  <!-- 倒计时 -->
+  <section id="screen-count" class="screen">
+    <div class="count-wrap">
+      <p class="kicker">本桌成员</p>
+      <div class="seats" id="seatRow"></div>
+      <p class="count-num" id="countNum">3</p>
+      <p class="count-tip">准备抢答</p>
+    </div>
+  </section>
+
+  <!-- 答题 -->
+  <section id="screen-play" class="screen">
+    <header class="play-head">
+      <div class="qidx"><b id="qIndex">1</b>/<span id="qTotal">5</span></div>
+      <div class="mates" id="mateRow"></div>
+      <div class="clock" id="clock">15.0</div>
+    </header>
+    <div class="timerbar"><i id="timerFill"></i></div>
+
+    <div class="q-body">
+      <span class="tag" id="qTag" hidden></span>
+      <h2 class="stem" id="stem">题目加载中…</h2>
+      <div class="options" id="options"></div>
+    </div>
+
+    <div class="submit-bar" id="submitMask" hidden>
+      <div class="spinner"></div>
+      <div class="submit-txt">
+        <p id="submitText">已提交</p>
+        <span id="submitSub">等待同桌同学作答…</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 揭晓 -->
+  <section id="screen-reveal" class="screen">
+    <div class="verdict" id="verdict">
+      <div class="verdict-icon" id="verdictIcon">✓</div>
+      <h2 id="verdictText">回答正确</h2>
+      <p class="verdict-time" id="verdictTime">用时 3.4 秒</p>
+    </div>
+    <div class="card answer-card">
+      <p class="label">正确答案</p>
+      <p class="answer-text" id="answerText"></p>
+      <p class="explain" id="explainText"></p>
+    </div>
+    <div class="mini-board" id="miniBoard"></div>
+  </section>
+
+  <!-- 结果 -->
+  <section id="screen-result" class="screen">
+    <div class="result-head">
+      <p class="kicker">本组排名</p>
+      <h2 id="resultTitle">第 1 名</h2>
+      <p class="result-sub" id="resultSub">答对 5 题 · 总用时 18.6 秒</p>
+    </div>
+    <ol class="ranks" id="ranks"></ol>
+    <div class="card prize-card">
+      <p>请把这一页出示给工作人员，现场领取奖品</p>
+    </div>
+    <button class="btn btn-ghost" id="againBtn">再玩一轮</button>
+  </section>
+
+  <!-- 结束 -->
+  <section id="screen-closed" class="screen">
+    <div class="closed-wrap">
+      <h1>本轮已结束</h1>
+      <p>感谢参与，记住：防艾知识比奖品更值钱。</p>
+      <button class="btn btn-primary" id="againBtn2">再玩一轮</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" hidden></div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
