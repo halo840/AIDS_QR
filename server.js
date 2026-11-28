@@ -102,7 +102,25 @@ function pickQuestions(n) {
   const all = bank.questions;
   let avail = all.filter(q => !usedQuestions.has(q.id));
   if (avail.length < n) { usedQuestions.clear(); avail = all.slice(); }
-  const picked = shuffle(avail).slice(0, n);
+  const pool = shuffle(avail);
+
+  // 同一轮里尽量不放两个同知识点的题（题库里同主题的题不少）
+  const picked = [];
+  const tags = new Set();
+  for (const q of pool) {
+    if (picked.length >= n) break;
+    if (q.tag && tags.has(q.tag)) continue;
+    picked.push(q);
+    if (q.tag) tags.add(q.tag);
+  }
+  if (picked.length < n) {
+    for (const q of pool) {
+      if (picked.length >= n) break;
+      if (picked.indexOf(q) !== -1) continue;
+      picked.push(q);
+    }
+  }
+
   picked.forEach(q => usedQuestions.add(q.id));
   return picked;
 }
@@ -680,6 +698,7 @@ function adminState() {
         online: isOnline(pid),
         answered: !!room.answers[pid]
       })),
+      tags: room.questions.map(q => q.tag || ''),
       remainingMs: room.phase === 'question' ? Math.max(0, CONFIG.perQuestionMs - (now - room.questionAt)) : 0,
       ageMs: now - room.createdAt
     });
