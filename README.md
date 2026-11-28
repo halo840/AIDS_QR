@@ -1,5 +1,9 @@
 # 防艾知识抢答 · 摆摊版
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/halo840/AIDS_QR)
+
+源码仓库：<https://github.com/halo840/AIDS_QR>
+
 学生扫**一个二维码** → 手机网页排队 → 后台**随机凑 3 人一桌** → 5 道题、每题 **15 秒** → 出**本组排名** → 工作人员按屏幕发奖。
 
 零依赖、零安装包，只用 Node 内置模块；题库是独立文件，改完点一下「重载题库」就生效。
